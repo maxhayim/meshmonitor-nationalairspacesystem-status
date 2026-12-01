@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
   <title id="title">MeshMonitor National Airspace System Status Logo</title>
-  <desc id="desc">A white aircraft silhouette over a circular radar scope with a sweep, range rings and status blips, with three linked mesh nodes, on a deep-blue rounded-square background.</desc>
+  <desc id="desc">A white aircraft silhouette over a circular radar scope with a sweep, range rings and status blips, on a deep-blue rounded-square background.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#1f5f9e"/>
@@ -44,18 +44,6 @@
     <circle cx="404" cy="262" r="20" fill="#ffb703"/>
     <circle cx="688" cy="700" r="20" fill="#46e6a8"/>
     <circle cx="352" cy="690" r="17" fill="#ff5d5d"/>
-
-    <!-- mesh network nodes -->
-    <g stroke="#9be7ff" stroke-width="12" stroke-linecap="round" opacity="0.95">
-      <line x1="790" y1="900" x2="905" y2="820"/>
-      <line x1="905" y1="820" x2="925" y2="930"/>
-      <line x1="790" y1="900" x2="925" y2="930"/>
-    </g>
-    <g fill="#9be7ff">
-      <circle cx="790" cy="900" r="24"/>
-      <circle cx="905" cy="820" r="24"/>
-      <circle cx="925" cy="930" r="20"/>
-    </g>
 
     <!-- aircraft silhouette, heading north-east -->
     <g transform="translate(512 512) rotate(45) scale(1.08)">
