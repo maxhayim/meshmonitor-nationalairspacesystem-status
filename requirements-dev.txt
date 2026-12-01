@@ -1,1 +1,6 @@
+# National Airspace System Status — test dependencies only.
+# The script itself uses the Python standard library and needs no packages.
 pytest>=7
+
+# Python 3.8 only: named time zones (NAS_TIMEZONE) without the stdlib zoneinfo module
+backports.zoneinfo; python_version < "3.9"

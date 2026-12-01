@@ -8,6 +8,8 @@ import pytest
 
 from conftest import FIXTURE_NOW, nas, recorded_routes
 
+needs_zoneinfo = pytest.mark.skipif(nas.ZoneInfo is None, reason="Python 3.8 without backports.zoneinfo")
+
 
 def test_refresh_interval_limits_requests(make_engine):
     engine, http, clock = make_engine()
@@ -111,6 +113,7 @@ def test_invalid_config_reported(env, needle):
     assert any(e.startswith(needle) for e in cfg.errors), cfg.errors
 
 
+@needs_zoneinfo
 def test_config_defaults_and_aliases():
     cfg = nas.load_config({})
     assert cfg.mode == "demo" and cfg.alert_types == ["groundstop", "gdp"] and cfg.errors == []
@@ -125,6 +128,15 @@ def test_config_defaults_and_aliases():
     assert nas.load_config({"NAS_ALERT_TYPES": "all"}).alert_types == list(nas.KINDS)
 
 
+def test_named_zone_without_zoneinfo_is_reported(monkeypatch):
+    monkeypatch.setattr(nas, "ZoneInfo", None)
+    cfg = nas.load_config({"NAS_TIMEZONE": "America/New_York"})
+    assert cfg.tz_name == "UTC"
+    assert any("backports.zoneinfo" in e for e in cfg.errors)
+    assert nas.load_config({"NAS_TIMEZONE": "UTC"}).errors == []
+
+
+@needs_zoneinfo
 def test_time_formatting_local_zone():
     cfg = nas.load_config({"NAS_TIMEZONE": "America/New_York"})
     now = datetime(2026, 12, 1, 15, 0, tzinfo=timezone.utc)
