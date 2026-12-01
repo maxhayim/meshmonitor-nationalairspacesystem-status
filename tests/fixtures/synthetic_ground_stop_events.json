@@ -1,0 +1,45 @@
+[
+ {
+  "airportId": "EWR",
+  "groundStop": {
+   "airportId": "EWR",
+   "impactingCondition": "thunderstorms",
+   "startTime": "2026-12-01T20:00:00Z",
+   "endTime": "2026-12-01T21:30:00Z",
+   "probabilityOfExtension": "MEDIUM",
+   "advisoryUrl": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=99&facId=EWR",
+   "updatedAt": "2026-12-01T20:01:00Z"
+  },
+  "groundDelay": null,
+  "airportClosure": null,
+  "freeForm": null,
+  "arrivalDelay": {
+   "airportId": "EWR",
+   "reason": "WX:Thunderstorms",
+   "arrivalDeparture": {"type": "Arrival", "min": "1 hour and 1 minute", "max": "1 hour and 45 minutes", "trend": "Increasing"},
+   "updateTime": "2026-12-01T19:55:00Z",
+   "averageDelay": "60",
+   "trend": "increasing"
+  },
+  "departureDelay": null,
+  "airportConfig": null,
+  "deicing": null,
+  "airportLongName": "Newark Liberty International",
+  "latitude": "40.6925",
+  "longitude": "-74.1687"
+ },
+ {
+  "airportId": "ORD",
+  "groundStop": null,
+  "groundDelay": null,
+  "airportClosure": null,
+  "freeForm": null,
+  "arrivalDelay": null,
+  "departureDelay": null,
+  "airportConfig": null,
+  "deicing": {"airportId": "ORD", "eventTime": "2026-12-01T18:05:00Z"},
+  "airportLongName": "Chicago O'Hare International",
+  "latitude": "41.9786",
+  "longitude": "-87.9048"
+ }
+]
