@@ -314,6 +314,41 @@ class Config:
     errors: List[str] = field(default_factory=list)
 
 
+# ---------------------------------------------------------------------------
+# --instance: one data folder per timer
+# ---------------------------------------------------------------------------
+
+INSTANCE_RE = re.compile(r"[A-Za-z0-9_-]{1,32}")
+
+
+def instance_name(argv: Optional[List[str]] = None) -> str:
+    """The NAME from `--instance=NAME` (or `--instance NAME`), or "".
+
+    A MeshMonitor timer passes it in its Script arguments. Each instance keeps
+    its own data folder, so two timers running this script (for example one on
+    Meshtastic and one on MeshCore) never share a record of what was sent.
+    Raises ValueError for a name that is not 1-32 letters, digits, - or _.
+    """
+    args = sys.argv[1:] if argv is None else argv
+    for i, arg in enumerate(args):
+        if arg.startswith("--instance="):
+            name = arg.split("=", 1)[1].strip()
+        elif arg == "--instance" and i + 1 < len(args):
+            name = args[i + 1].strip()
+        else:
+            continue
+        if not INSTANCE_RE.fullmatch(name):
+            raise ValueError(f"--instance must be 1-32 letters, digits, - or _ (got {name!r})")
+        return name
+    return ""
+
+
+def with_instance(path: str, argv: Optional[List[str]] = None) -> str:
+    """`path` with `_NAME` appended when `--instance=NAME` was given."""
+    name = instance_name(argv)
+    return f"{path.rstrip(os.sep)}_{name}" if name else path
+
+
 def load_config(env: Optional[Dict[str, str]] = None) -> Config:
     """Read NAS_* variables. Invalid values are reported in cfg.errors, never silently replaced."""
     env = dict(os.environ) if env is None else env
@@ -409,6 +444,10 @@ def load_config(env: Optional[Dict[str, str]] = None) -> Config:
     cfg.plan_refresh_s = get_int("NAS_PLAN_REFRESH_SECONDS", 600, 120, 7200)
     cfg.max_cache_age_s = get_int("NAS_MAX_CACHE_AGE_MINUTES", 30, 1, 1440) * 60
     cfg.cache_dir = get("NAS_CACHE_DIR") or os.path.join(SCRIPT_DIR, "nas_cache")
+    try:
+        cfg.cache_dir = with_instance(cfg.cache_dir)
+    except ValueError as e:
+        errs.append(str(e))
     cfg.http_timeout = get_int("NAS_HTTP_TIMEOUT", 10, 1, 60)
     cfg.max_len = get_int("NAS_MAX_LEN", MESHMONITOR_MAX_LEN, MIN_MAX_LEN, MESHMONITOR_MAX_LEN)
     cfg.poll_interval = get_int("NAS_POLL_INTERVAL", 120, MIN_REFRESH_S, 86400)

@@ -251,6 +251,7 @@ National Airspace System Status uses MeshMonitor's **Auto Responder** and **Time
 - Messages ≤ 200 characters, emoji-led
 - Time zone falls back to MeshMonitor's `TZ`
 - Cache and ledger in `/data/scripts/nas_cache`, separate from the companion scripts
+- Running it from two timers (for example one on Meshtastic and one on MeshCore)? Give one of them `--instance=meshtastic` in **Script arguments**. It then keeps its own folder (`nas_cache_meshtastic`), so both timers get every alert
 
 ```bash
 docker cp national_airspace_system_status.py meshmonitor:/data/scripts/
