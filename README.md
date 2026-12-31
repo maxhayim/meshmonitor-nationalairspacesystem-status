@@ -346,7 +346,10 @@ If you host MeshMonitor, the dashboard, or an MQTT broker at home, reach them se
 
 ## Mesh etiquette
 
-This script follows MeshMonitor's [Bot, Script and Add-on Etiquette](https://meshmonitor.org/features/bot-etiquette). Before you turn it on, ask your local mesh group where automated messages belong.
+This script follows MeshMonitor's [Bot, Script and Add-on Etiquette](https://meshmonitor.org/features/bot-etiquette). **Before you turn it on:**
+
+1. **Check with your local mesh group.** Ask whether they want airport and airspace alerts on the mesh, and which channel they use for them. Someone may already run the same alerts: join their channel instead of adding a second copy.
+2. **Set up a channel for these alerts** if your mesh doesn't have one, for example `PublicAlert` on Meshtastic (no `#`, 11 characters at most) or `#PublicAlert` on MeshCore. People who want the alerts add the channel, and everyone else never hears them. One alerts channel can carry IPAWS, airspace and outage alerts together.
 
 - **What it sends:** one message when a watched airport gets a ground stop, ground delay program or closure, and when it ends, and replies to `!nas` commands.
 - **Length:** each message fits in one packet: 200 characters or less (`NAS_MAX_LEN`; 120 is a good value for MeshCore).
