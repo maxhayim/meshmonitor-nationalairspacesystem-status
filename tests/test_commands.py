@@ -118,7 +118,7 @@ def test_advisories(make_engine):
 def test_sources(make_engine):
     engine, _, _ = make_engine({"NAS_AIRPORTS": "MIA,FLL"})
     text = run(engine, "!nas sources")
-    assert "v1.0.0" in text and "events ok" in text and "xml ok" in text and "watch MIA,FLL" in text
+    assert "v1.1.0" in text and "events ok" in text and "xml ok" in text and "watch MIA,FLL" in text
 
 
 def test_unknown_and_non_nas_messages(make_engine):
@@ -167,4 +167,4 @@ def test_main_entrypoint_uses_message_env(monkeypatch, capsys, tmp_path):
 
 def test_version_flag(capsys):
     assert nas.main(["--version"]) == 0
-    assert capsys.readouterr().out.strip() == "National Airspace System Status v1.0.0"
+    assert capsys.readouterr().out.strip() == "National Airspace System Status v1.1.0"

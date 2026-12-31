@@ -78,7 +78,7 @@ def test_state_file_is_valid_json_and_atomic(make_engine):
     engine.store.flush(FIXTURE_NOW.timestamp())
     with open(os.path.join(engine.cfg.cache_dir, "state.json"), encoding="utf-8") as f:
         st = json.load(f)
-    assert st["version"] == "v1.0.0" and len(st["active"]) == 2
+    assert st["version"] == "v1.1.0" and len(st["active"]) == 2
     assert not [f for f in os.listdir(engine.cfg.cache_dir) if f.startswith(".tmp-")]
 
 
@@ -175,7 +175,7 @@ def test_mqtt_event_never_contains_password():
     cfg = nas.load_config({"NAS_MQTT_HOST": "b", "NAS_MQTT_PASSWORD": "s3cret"})
     ev = nas.build_event(cfg, "groundstop_new", "🛑 GROUND STOP | EWR", {"airport": "EWR"})
     assert "s3cret" not in json.dumps(ev)
-    assert ev["source"] == "national-airspace-system-status" and ev["version"] == "v1.0.0"
+    assert ev["source"] == "national-airspace-system-status" and ev["version"] == "v1.1.0"
 
 
 def test_dashboard_payload(make_engine):

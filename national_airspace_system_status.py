@@ -3,11 +3,11 @@
 #   name: National Airspace System Status
 #   emoji: 🛫
 #   language: Python
-#   version: 1.0.0
+#   version: 1.1.0
 #   author: maxhayim
 #   source: maxhayim/meshmonitor-nationalairspacesystem-status/national_airspace_system_status.py
 """
-National Airspace System Status — v1.0.0
+National Airspace System Status — v1.1.0
 
 A lightweight MeshMonitor script providing emoji-based FAA airport delays,
 ground stops, ground delay programs, airport closures, ATCSCC operations-plan
@@ -65,7 +65,7 @@ except Exception:  # pragma: no cover - Python 3.8
     except Exception:
         ZoneInfo = None  # type: ignore
 
-NAS_VERSION = "v1.0.0"
+NAS_VERSION = "v1.1.0"
 NAS_NAME = "National Airspace System Status"
 NAS_SOURCE = "national-airspace-system-status"
 NAS_REPO_URL = "https://github.com/maxhayim/meshmonitor-nationalairspacesystem-status"

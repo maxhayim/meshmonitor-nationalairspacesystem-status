@@ -12,7 +12,7 @@
     <img src="https://img.shields.io/badge/License-MIT-green" alt="License">
   </a>
   <a href="https://github.com/maxhayim/meshmonitor-nationalairspacesystem-status/releases">
-    <img src="https://img.shields.io/badge/Release-v1.0.0-orange" alt="Release">
+    <img src="https://img.shields.io/badge/Release-v1.1.0-orange" alt="Release">
   </a>
   <a href="https://github.com/maxhayim/meshmonitor-nationalairspacesystem-status/actions/workflows/tests.yml">
     <img src="https://github.com/maxhayim/meshmonitor-nationalairspacesystem-status/actions/workflows/tests.yml/badge.svg" alt="Tests">
@@ -325,7 +325,7 @@ Disabled unless `NAS_MQTT_HOST` is set. Uses `mosquitto_pub`, the same approach 
 ```json
 {
   "source": "national-airspace-system-status",
-  "version": "v1.0.0",
+  "version": "v1.1.0",
   "ts": "2026-12-01T20:10:00Z",
   "type": "groundstop_new",
   "mode": "live",
@@ -344,6 +344,19 @@ If you host MeshMonitor, the dashboard, or an MQTT broker at home, reach them se
 
 ---
 
+## Mesh etiquette
+
+This script follows MeshMonitor's [Bot, Script and Add-on Etiquette](https://meshmonitor.org/features/bot-etiquette). Before you turn it on, ask your local mesh group where automated messages belong.
+
+- **What it sends:** one message when a watched airport gets a ground stop, ground delay program or closure, and when it ends, and replies to `!nas` commands.
+- **Length:** each message fits in one packet: 200 characters or less (`NAS_MAX_LEN`; 120 is a good value for MeshCore).
+- **Where:** an agreed alerts channel (for example `PublicAlert` / `#PublicAlert`), or answer `!nas` by DM. Never the default public channel (Meshtastic LongFast primary, MeshCore Public) unless your mesh says it's fine.
+- **Timer interval:** every 5 minutes. It checks the FAA feeds that often but sends only on a change at the airports you watch.
+- **Cooldown:** set a cooldown on the `!nas` Auto Responder trigger, preferably per node. Timer Triggers have no cooldown; the script's ledger sends each event once.
+- **When it has nothing to say** (no new alert, a feed is down, bad input), it sends nothing. Errors go to the log, never to the mesh.
+
+---
+
 ## Known Limitations
 
 - **Not an official source and not for flight planning.** Data can lag the FAA's systems and may be incomplete.
@@ -353,7 +366,7 @@ If you host MeshMonitor, the dashboard, or an MQTT broker at home, reach them se
 - `!nas advisories` shows the ATCSCC *plan*. Planned items may never happen. Full ATCSCC advisories are not included (HTML only).
 - METARs need ICAO identifiers. `MIA` → `KMIA` works for the contiguous U.S.; a short built-in list covers major Alaska, Hawaii, and territory airports. Elsewhere, use the ICAO code.
 - Airports outside FAA NAS Status coverage always report "no FAA delays".
-- No TFRs, TAFs, PIREPs, SIGMETs, or airline flight status in v1.0.0.
+- No TFRs, TAFs, PIREPs, SIGMETs, or airline flight status in v1.1.0.
 - MeshMonitor stops scripts after 30 seconds. With the default 10 s HTTP timeout, a slow FAA response can still produce an "unavailable" reply from an empty cache.
 
 ---
